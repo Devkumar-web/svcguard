@@ -18,12 +18,14 @@ def run():
         work = Path(tmp)
         sensor = work / "sensor-worker"
         shutil.copy2(ROOT / "build/sensor-worker", sensor)
+        sensor.chmod(0o700)
         source = work / "reading"
         source.write_text("42\n")
         endpoint = work / "samples"
         manifest = work / "sensor.conf"
         manifest.write_text(f"[service sensor]\nexec={sensor}\narg=--input\narg={source}\n"
                             f"arg=--observe\narg={endpoint}\nautostart=true\nhealth=fixed\n")
+        manifest.chmod(0o600)
         ctl = [str(ROOT / "build/svcctl"), "status", "sensor", "--runtime-dir", tmp]
         with socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM) as observer:
             observer.bind(str(endpoint))
