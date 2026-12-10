@@ -98,7 +98,11 @@ static int record(struct supervisor *d, size_t i, const char *event, pid_t pid,
     if (mirror && d->log_fd >= 0) {
         char line[EVENT_FIELDS + 10];
         n = snprintf(line, sizeof(line), "svcguard %s\n", fields);
-        (void)write(d->log_fd, line, (size_t)n);
+        /* The event is already in the ring. Keep the console mirror best-effort. */
+        if (n > 0 && (size_t)n < sizeof(line)) {
+            ssize_t written = write(d->log_fd, line, (size_t)n);
+            if (written != n) return 0;
+        }
     }
     return 0;
 }
