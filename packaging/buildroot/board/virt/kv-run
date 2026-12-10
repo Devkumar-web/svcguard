@@ -1,0 +1,4 @@
+#!/bin/sh
+# This guest uses the existing server in loopback-only, memory-only mode.
+export KV_DURABILITY=memory KV_RESP_PORT=6380
+exec /opt/redis-project/kv-server

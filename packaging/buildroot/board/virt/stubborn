@@ -1,0 +1,4 @@
+#!/bin/sh
+# Evaluation fixture. A disposition of SIG_IGN survives exec.
+trap '' TERM
+exec /usr/libexec/svcguard/sensor-worker "$@"

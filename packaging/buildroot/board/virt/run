@@ -1,0 +1,2 @@
+#!/bin/sh
+exec setuidgid svcguard /usr/bin/svcguardd --run /etc/svcguard/svcguard.conf

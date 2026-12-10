@@ -1,0 +1,505 @@
+Booting Linux on physical CPU 0x0000000000 [0x410fd034]
+Linux version 6.12.117-svcguard (buildroot@buildroot) (aarch64-linux-gcc.br_real (Buildroot 2021.11-12449-g1bef613319) 14.2.0, GNU ld (GNU Binutils) 2.42) #1 SMP Tue Nov 17 18:23:20 UTC 2026
+random: crng init done
+Machine model: linux,dummy-virt
+OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+Zone ranges:
+  DMA      [mem 0x0000000040000000-0x000000004fffffff]
+  DMA32    empty
+  Normal   empty
+Movable zone start for each node
+Early memory node ranges
+  node   0: [mem 0x0000000040000000-0x000000004fffffff]
+Initmem setup node 0 [mem 0x0000000040000000-0x000000004fffffff]
+psci: probing for conduit method from DT.
+psci: PSCIv1.1 detected in firmware.
+psci: Using standard PSCI v0.2 function IDs
+psci: Trusted OS migration not required
+psci: SMC Calling Convention v1.0
+percpu: Embedded 17 pages/cpu s38296 r0 d31336 u69632
+Detected VIPT I-cache on CPU0
+alternatives: applying boot alternatives
+Kernel command line: root=/dev/vda rootfstype=squashfs ro rootwait console=ttyAMA0 panic=1 svcguard.test=demo
+Dentry cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+Inode-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+Built 1 zonelists, mobility grouping on.  Total pages: 65536
+mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+software IO TLB: SWIOTLB bounce buffer size adjusted to 0MB
+software IO TLB: area num 2.
+software IO TLB: SWIOTLB bounce buffer size roundup to 0MB
+software IO TLB: mapped [mem 0x000000004fe5d000-0x000000004fedd000] (0MB)
+SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+rcu: Hierarchical RCU implementation.
+rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+Root IRQ handler: gic_handle_irq
+rcu: srcu_init: Setting srcu_struct sizes based on contention.
+clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+arch_timer: cp15 timer(s) running at 62.50MHz (virt).
+clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+Console: colour dummy device 80x25
+Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+pid_max: default: 32768 minimum: 301
+Mount-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+Mountpoint-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+rcu: Hierarchical SRCU implementation.
+rcu: 	Max phase no-delay instances is 1000.
+Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+smp: Bringing up secondary CPUs ...
+Detected VIPT I-cache on CPU1
+CPU1: Booted secondary processor 0x0000000001 [0x410fd034]
+smp: Brought up 1 node, 2 CPUs
+SMP: Total of 2 processors activated.
+CPU: All CPU(s) started at EL1
+CPU features: detected: 32-bit EL0 Support
+CPU features: detected: CRC32 instructions
+alternatives: applying system-wide alternatives
+Memory: 245844K/262144K available (4480K kernel code, 684K rwdata, 880K rodata, 1024K init, 309K bss, 14412K reserved, 0K cma-reserved)
+devtmpfs: initialized
+futex hash table entries: 512 (order: 3, 32768 bytes, linear)
+NET: Registered PF_NETLINK/PF_ROUTE protocol family
+DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations
+DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+ASID allocator initialised with 65536 entries
+Serial: AMBA PL011 UART driver
+9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 13, base_baud = 0) is a PL011 rev1
+printk: legacy console [ttyAMA0] enabled
+iommu: Default domain type: Translated
+iommu: DMA domain TLB invalidation policy: strict mode
+pps_core: LinuxPPS API ver. 1 registered
+pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+PTP clock support registered
+clocksource: Switched to clocksource arch_sys_counter
+NET: Registered PF_INET protocol family
+IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)
+tcp_listen_portaddr_hash hash table entries: 256 (order: 0, 4096 bytes, linear)
+Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+TCP established hash table entries: 2048 (order: 2, 16384 bytes, linear)
+TCP bind hash table entries: 2048 (order: 4, 65536 bytes, linear)
+TCP: Hash tables configured (established 2048 bind 2048)
+UDP hash table entries: 256 (order: 1, 8192 bytes, linear)
+UDP-Lite hash table entries: 256 (order: 1, 8192 bytes, linear)
+NET: Registered PF_UNIX/PF_LOCAL protocol family
+workingset: timestamp_bits=62 max_order=16 bucket_order=0
+squashfs: version 4.0 (2009/01/31) Phillip Lougher
+io scheduler mq-deadline registered
+io scheduler kyber registered
+virtio_blk virtio0: 1/0/0 default/read/poll queues
+virtio_blk virtio0: [vda] 6640 512-byte logical blocks (3.40 MB/3.24 MiB)
+clk: Disabling unused clocks
+VFS: Mounted root (squashfs filesystem) readonly on device 254:0.
+devtmpfs: mounted
+Freeing unused kernel memory: 1024K
+Run /sbin/init as init process
+Saving 256 bits of creditable seed for next boot
+Starting syslogd: OK
+Starting klogd: OK
+Running sysctl: OK
+Starting network: OK
+Starting crond: OK
+valid configuration (2 services)
+Svcguard control ready
+SG_BOOT demo aarch64 6.12.117-svcguard 5c114a1a-ef80-4d76-b6ab-da0d4cc7d8cd
+/dev/root / squashfs ro,relatime,errors=continue 0 0
+tmpfs /run tmpfs rw,nosuid,nodev,relatime,mode=755 0 0
+b6ded5e0b55c34b72ced626a4ae361dd177ac9625b41f89a15868f43494b033f  /etc/svcguard/svcguard.conf
+c00664940a0977971f5c11c74af605cc7b18b6ae6b672ae6df13f9ba31f6cbd3  /usr/bin/svcguardd
+a3e3895ba97de892be5845990d41139ed7a64347cae2d1f22be33c94ed8b44cd  /opt/redis-project/kv-server
+OK STATUS instance=19376da7b18a8bb1bf3ad36ea79e8a92 service=sensor revision=1 desired=UP state=RUNNING generation=1 pid=97 health=fixed evidence=progress cause=none stopping_cause=none last_generation=0 stage=none errno=0 exit=-1 signal=0 retry_count=0 failure_count=0 deadline_kind=progress deadline_ns=3672704352 progress_age_ns=100844656 reap_overdue=0 progress_sequence=1 sample_ns=2672704352 missed=0 ignored=0 window=0 interval_ms=1000 health_fault=none control_pressure=0 max_timer_lag_ns=0
+OK STATUS instance=19376da7b18a8bb1bf3ad36ea79e8a92 service=kv revision=1 desired=UP state=RUNNING generation=1 pid=98 health=process evidence=process_only cause=none stopping_cause=none last_generation=0 stage=none errno=0 exit=-1 signal=0 retry_count=0 failure_count=0 deadline_kind=none deadline_ns=0 progress_age_ns=none reap_overdue=0 progress_sequence=0 sample_ns=0 missed=0 ignored=0 window=0 interval_ms=0 health_fault=none control_pressure=0 max_timer_lag_ns=0
+svcctl runtime directory: Operation not permitted
+svcctl runtime directory: Operation not permitted
+SG_ACCESS uid=410 other_uid=411 denied
+SG_PONG
+SG_READY 19376da7b18a8bb1bf3ad36ea79e8a92 fixed
+OK ACCEPTED instance=19376da7b18a8bb1bf3ad36ea79e8a92 revision=2
+SG_PONG
+SG_RESTART OK STATUS instance=19376da7b18a8bb1bf3ad36ea79e8a92 service=sensor revision=2 desired=UP state=RUNNING generation=2 pid=190 health=fixed evidence=progress cause=operator_restart stopping_cause=none last_generation=1 stage=none errno=0 exit=-1 signal=15 retry_count=0 failure_count=0 deadline_kind=progress deadline_ns=5654033712 progress_age_ns=21630464 reap_overdue=0 progress_sequence=2 sample_ns=4654033712 missed=0 ignored=0 window=0 interval_ms=1000 health_fault=none control_pressure=0 max_timer_lag_ns=0
+ok: down: /etc/sv/svcguard: 1s
+Svcguard shutdown clean
+SG_BATCH 101 1000 fixed
+SG_CONFIG [service s0]
+SG_CONFIG exec=/usr/libexec/svcguard/sensor-worker
+SG_CONFIG arg=--period-ms
+SG_CONFIG arg=250
+SG_CONFIG arg=--input
+SG_CONFIG arg=/run/svcguard/in0
+SG_CONFIG arg=--observe
+SG_CONFIG arg=/run/svcguard/out0
+SG_CONFIG autostart=true
+SG_CONFIG health=fixed
+SG_CONFIG startup_ms=3000
+SG_CONFIG timeout_ms=1000
+SG_CONFIG stop_ms=2000
+SG_CONFIG [service s1]
+SG_CONFIG exec=/usr/libexec/svcguard/sensor-worker
+SG_CONFIG arg=--period-ms
+SG_CONFIG arg=250
+SG_CONFIG arg=--input
+SG_CONFIG arg=/run/svcguard/in1
+SG_CONFIG arg=--observe
+SG_CONFIG arg=/run/svcguard/out1
+SG_CONFIG autostart=true
+SG_CONFIG health=fixed
+SG_CONFIG startup_ms=3000
+SG_CONFIG timeout_ms=1000
+SG_CONFIG stop_ms=2000
+SG_CONFIG [service s2]
+SG_CONFIG exec=/usr/libexec/svcguard/sensor-worker
+SG_CONFIG arg=--period-ms
+SG_CONFIG arg=250
+SG_CONFIG arg=--input
+SG_CONFIG arg=/run/svcguard/in2
+SG_CONFIG arg=--observe
+SG_CONFIG arg=/run/svcguard/out2
+SG_CONFIG autostart=true
+SG_CONFIG health=fixed
+SG_CONFIG startup_ms=3000
+SG_CONFIG timeout_ms=1000
+SG_CONFIG stop_ms=2000
+SG_CONFIG [service s3]
+SG_CONFIG exec=/usr/libexec/svcguard/sensor-worker
+SG_CONFIG arg=--period-ms
+SG_CONFIG arg=250
+SG_CONFIG arg=--input
+SG_CONFIG arg=/run/svcguard/in3
+SG_CONFIG arg=--observe
+SG_CONFIG arg=/run/svcguard/out3
+SG_CONFIG autostart=true
+SG_CONFIG health=fixed
+SG_CONFIG startup_ms=3000
+SG_CONFIG timeout_ms=1000
+SG_CONFIG stop_ms=2000
+SG_CONFIG [service s4]
+SG_CONFIG exec=/usr/libexec/svcguard/stubborn
+SG_CONFIG arg=--period-ms
+SG_CONFIG arg=250
+SG_CONFIG arg=--input
+SG_CONFIG arg=/run/svcguard/in4
+SG_CONFIG arg=--observe
+SG_CONFIG arg=/run/svcguard/out4
+SG_CONFIG autostart=true
+SG_CONFIG health=fixed
+SG_CONFIG startup_ms=3000
+SG_CONFIG timeout_ms=1000
+SG_CONFIG stop_ms=2000
+SG_CONFIG [service kv]
+SG_CONFIG exec=/opt/redis-project/server
+SG_CONFIG autostart=true
+SG_CONFIG health=process
+SG_TRIAL 0,101,steady,5464040464,5752820112,14459331920,0,0,19471226064,897000000,1000,253,0,1,1664624,147000000
+SG_TRIAL 1,101,burst,5464040464,5762439776,14460031072,15359987328,15628973904,19471226064,897000000,1000,254,264,2,1664624,147000000
+SG_TRIAL 2,101,crash,5464040464,5758381536,14460948304,0,14831794432,19471226064,897000000,1000,255,263,2,1664624,147000000
+SG_TRIAL 3,101,blocked,5464040464,5770360432,14465130048,14525512416,15636556752,19471226064,897000000,1000,256,265,2,1664624,147000000
+SG_TRIAL 4,101,forced,5464040464,5788490176,14469139664,14537887440,17676705824,19471226064,897000000,1000,257,266,2,1664624,147000000
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=1 service=s0 generation=1 event=start state=STARTING pid=0 cause=none stage=none errno=0 exit=-1 signal=0 revision=1 desired=UP time_ns=5484393984 state_generation=1 health_fault=none sample_ns=0
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=2 service=s1 generation=1 event=start state=STARTING pid=0 cause=none stage=none errno=0 exit=-1 signal=0 revision=1 desired=UP time_ns=5484393984 state_generation=1 health_fault=none sample_ns=0
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=3 service=s2 generation=1 event=start state=STARTING pid=0 cause=none stage=none errno=0 exit=-1 signal=0 revision=1 desired=UP time_ns=5484393984 state_generation=1 health_fault=none sample_ns=0
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=4 service=s3 generation=1 event=start state=STARTING pid=0 cause=none stage=none errno=0 exit=-1 signal=0 revision=1 desired=UP time_ns=5484393984 state_generation=1 health_fault=none sample_ns=0
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=5 service=s4 generation=1 event=start state=STARTING pid=0 cause=none stage=none errno=0 exit=-1 signal=0 revision=1 desired=UP time_ns=5484393984 state_generation=1 health_fault=none sample_ns=0
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=6 service=kv generation=1 event=start state=STARTING pid=0 cause=none stage=none errno=0 exit=-1 signal=0 revision=1 desired=UP time_ns=5484393984 state_generation=1 health_fault=none sample_ns=0
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=7 service=s0 generation=1 event=attached state=STARTING pid=253 cause=none stage=none errno=0 exit=-1 signal=0 revision=1 desired=UP time_ns=5486330096 state_generation=1 health_fault=none sample_ns=0
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=8 service=s1 generation=1 event=attached state=STARTING pid=254 cause=none stage=none errno=0 exit=-1 signal=0 revision=1 desired=UP time_ns=5488949984 state_generation=1 health_fault=none sample_ns=0
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=9 service=s2 generation=1 event=attached state=STARTING pid=255 cause=none stage=none errno=0 exit=-1 signal=0 revision=1 desired=UP time_ns=5496774928 state_generation=1 health_fault=none sample_ns=0
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=10 service=s3 generation=1 event=attached state=STARTING pid=256 cause=none stage=none errno=0 exit=-1 signal=0 revision=1 desired=UP time_ns=5498858144 state_generation=1 health_fault=none sample_ns=0
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=11 service=s4 generation=1 event=attached state=STARTING pid=257 cause=none stage=none errno=0 exit=-1 signal=0 revision=1 desired=UP time_ns=5507906112 state_generation=1 health_fault=none sample_ns=0
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=12 service=kv generation=1 event=attached state=STARTING pid=258 cause=none stage=none errno=0 exit=-1 signal=0 revision=1 desired=UP time_ns=5509678816 state_generation=1 health_fault=none sample_ns=0
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=13 service=s1 generation=1 event=running state=RUNNING pid=254 cause=none stage=none errno=0 exit=-1 signal=0 revision=1 desired=UP time_ns=5510418880 state_generation=1 health_fault=none sample_ns=5507316208
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=14 service=s2 generation=1 event=running state=RUNNING pid=255 cause=none stage=none errno=0 exit=-1 signal=0 revision=1 desired=UP time_ns=5510718016 state_generation=1 health_fault=none sample_ns=5506470784
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=15 service=s0 generation=1 event=running state=RUNNING pid=253 cause=none stage=none errno=0 exit=-1 signal=0 revision=1 desired=UP time_ns=5510810032 state_generation=1 health_fault=none sample_ns=5495504288
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=16 service=s3 generation=1 event=running state=RUNNING pid=256 cause=none stage=none errno=0 exit=-1 signal=0 revision=1 desired=UP time_ns=5518184816 state_generation=1 health_fault=none sample_ns=5517442624
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=17 service=kv generation=1 event=running state=RUNNING pid=258 cause=none stage=none errno=0 exit=-1 signal=0 revision=1 desired=UP time_ns=5521475280 state_generation=1 health_fault=none sample_ns=0
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=18 service=s4 generation=1 event=running state=RUNNING pid=257 cause=none stage=none errno=0 exit=-1 signal=0 revision=1 desired=UP time_ns=5535877056 state_generation=1 health_fault=none sample_ns=5535043648
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=19 service=s2 generation=1 event=finished state=BACKOFF pid=255 cause=signal_exit stage=none errno=0 exit=-1 signal=9 revision=1 desired=UP time_ns=14465226080 state_generation=1 health_fault=none sample_ns=14258475408
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=20 service=s2 generation=2 event=retry state=STARTING pid=0 cause=signal_exit stage=none errno=0 exit=-1 signal=9 revision=1 desired=UP time_ns=14566753888 state_generation=2 health_fault=none sample_ns=0
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=21 service=s2 generation=2 event=attached state=STARTING pid=263 cause=signal_exit stage=none errno=0 exit=-1 signal=9 revision=1 desired=UP time_ns=14569815296 state_generation=2 health_fault=none sample_ns=0
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=22 service=s2 generation=2 event=running state=RUNNING pid=263 cause=signal_exit stage=none errno=0 exit=-1 signal=9 revision=1 desired=UP time_ns=14580343280 state_generation=2 health_fault=none sample_ns=14579170976
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=23 service=s1 generation=1 event=term state=STOPPING pid=254 cause=watchdog_timeout stage=none errno=0 exit=-1 signal=0 revision=1 desired=UP time_ns=15260515872 state_generation=1 health_fault=no_progress sample_ns=14259491824
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=24 service=s1 generation=1 event=finished state=BACKOFF pid=254 cause=watchdog_timeout stage=none errno=0 exit=-1 signal=15 revision=1 desired=UP time_ns=15262422784 state_generation=1 health_fault=no_progress sample_ns=14259491824
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=25 service=s3 generation=1 event=term state=STOPPING pid=256 cause=watchdog_timeout stage=none errno=0 exit=-1 signal=0 revision=1 desired=UP time_ns=15269940528 state_generation=1 health_fault=no_progress sample_ns=14269424064
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=26 service=s3 generation=1 event=finished state=BACKOFF pid=256 cause=watchdog_timeout stage=none errno=0 exit=-1 signal=15 revision=1 desired=UP time_ns=15271656880 state_generation=1 health_fault=no_progress sample_ns=14269424064
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=27 service=s4 generation=1 event=term state=STOPPING pid=257 cause=watchdog_timeout stage=none errno=0 exit=-1 signal=0 revision=1 desired=UP time_ns=15287211360 state_generation=1 health_fault=no_progress sample_ns=14286678288
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=28 service=s1 generation=2 event=retry state=STARTING pid=0 cause=watchdog_timeout stage=none errno=0 exit=-1 signal=15 revision=1 desired=UP time_ns=15363359120 state_generation=2 health_fault=none sample_ns=0
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=29 service=s1 generation=2 event=attached state=STARTING pid=264 cause=watchdog_timeout stage=none errno=0 exit=-1 signal=15 revision=1 desired=UP time_ns=15365887408 state_generation=2 health_fault=none sample_ns=0
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=30 service=s3 generation=2 event=retry state=STARTING pid=0 cause=watchdog_timeout stage=none errno=0 exit=-1 signal=15 revision=1 desired=UP time_ns=15372823264 state_generation=2 health_fault=none sample_ns=0
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=31 service=s3 generation=2 event=attached state=STARTING pid=265 cause=watchdog_timeout stage=none errno=0 exit=-1 signal=15 revision=1 desired=UP time_ns=15375221008 state_generation=2 health_fault=none sample_ns=0
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=32 service=s1 generation=2 event=running state=RUNNING pid=264 cause=watchdog_timeout stage=none errno=0 exit=-1 signal=15 revision=1 desired=UP time_ns=15375933536 state_generation=2 health_fault=none sample_ns=15375341536
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=33 service=s3 generation=2 event=running state=RUNNING pid=265 cause=watchdog_timeout stage=none errno=0 exit=-1 signal=15 revision=1 desired=UP time_ns=15382943808 state_generation=2 health_fault=none sample_ns=15382090848
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=34 service=s4 generation=1 event=kill state=STOPPING pid=257 cause=watchdog_timeout stage=none errno=0 exit=-1 signal=0 revision=1 desired=UP time_ns=17288888080 state_generation=1 health_fault=no_progress sample_ns=14286678288
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=35 service=s4 generation=1 event=finished state=BACKOFF pid=257 cause=watchdog_timeout stage=none errno=0 exit=-1 signal=9 revision=1 desired=UP time_ns=17292503312 state_generation=1 health_fault=no_progress sample_ns=14286678288
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=36 service=s4 generation=2 event=retry state=STARTING pid=0 cause=watchdog_timeout stage=none errno=0 exit=-1 signal=9 revision=1 desired=UP time_ns=17392967552 state_generation=2 health_fault=none sample_ns=0
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=37 service=s4 generation=2 event=attached state=STARTING pid=266 cause=watchdog_timeout stage=none errno=0 exit=-1 signal=9 revision=1 desired=UP time_ns=17394537824 state_generation=2 health_fault=none sample_ns=0
+SG_EVENT instance=aa5b13e2da9475788903028f4148ccbb oldest=1 newest=38 overwritten=0 sequence=38 service=s4 generation=2 event=running state=RUNNING pid=266 cause=watchdog_timeout stage=none errno=0 exit=-1 signal=9 revision=1 desired=UP time_ns=17418414272 state_generation=2 health_fault=none sample_ns=17417551984
+SG_PROBE 6466161968,4043664,1,1
+SG_PROBE 6516525168,2668800,1,1
+SG_PROBE 6567722864,5518096,1,1
+SG_PROBE 6620577136,4343280,1,1
+SG_PROBE 6674167280,3278320,1,1
+SG_PROBE 6724943168,1956320,1,1
+SG_PROBE 6777908400,3659472,1,1
+SG_PROBE 6829479984,5381344,1,1
+SG_PROBE 6880428160,2808704,1,1
+SG_PROBE 6932818864,4319360,1,1
+SG_PROBE 6984441456,4004304,1,1
+SG_PROBE 7036614336,2519472,1,1
+SG_PROBE 7088237712,2565360,1,1
+SG_PROBE 7140566640,4339616,1,1
+SG_PROBE 7190820320,3495440,1,1
+SG_PROBE 7243337696,4647568,1,1
+SG_PROBE 7294768768,4219984,1,1
+SG_PROBE 7345360064,4884560,1,1
+SG_PROBE 7396607792,2291296,1,1
+SG_PROBE 7447353904,2373152,1,1
+SG_PROBE 7499272912,5345424,1,1
+SG_PROBE 7550576096,7187616,1,1
+SG_PROBE 7601824208,4030192,1,1
+SG_PROBE 7654756240,2481680,1,1
+SG_PROBE 7708465424,2895520,1,1
+SG_PROBE 7759681264,2962480,1,1
+SG_PROBE 7811438688,2938384,1,1
+SG_PROBE 7862546672,2918336,1,1
+SG_PROBE 7913845552,3333392,1,1
+SG_PROBE 7965871168,1904000,1,1
+SG_PROBE 8018032144,4526432,1,1
+SG_PROBE 8068190768,2856976,1,1
+SG_PROBE 8119194608,3249600,1,1
+SG_PROBE 8171437632,5232880,1,1
+SG_PROBE 8224807920,6357568,1,1
+SG_PROBE 8277544656,3205568,1,1
+SG_PROBE 8330147920,3151504,1,1
+SG_PROBE 8382020688,2590160,1,1
+SG_PROBE 8433682480,3647808,1,1
+SG_PROBE 8486147088,2398736,1,1
+SG_PROBE 8539198816,5745648,1,1
+SG_PROBE 8591071456,3093360,1,1
+SG_PROBE 8643475776,2414784,1,1
+SG_PROBE 8694948992,3078848,1,1
+SG_PROBE 8747480512,2464704,1,1
+SG_PROBE 8800730688,4257360,1,1
+SG_PROBE 8850782480,2360464,1,1
+SG_PROBE 8901228128,1850560,1,1
+SG_PROBE 8951985344,2594064,1,1
+SG_PROBE 9005019104,5104160,1,1
+SG_PROBE 9056362912,5630272,1,1
+SG_PROBE 9107329088,5226560,1,1
+SG_PROBE 9159040336,2699216,1,1
+SG_PROBE 9211190592,2455920,1,1
+SG_PROBE 9265087408,5270688,1,1
+SG_PROBE 9316337296,3329984,1,1
+SG_PROBE 9366969664,3930640,1,1
+SG_PROBE 9418044880,3458848,1,1
+SG_PROBE 9471131648,4898288,1,1
+SG_PROBE 9523203296,3130400,1,1
+SG_PROBE 9576229184,2578336,1,1
+SG_PROBE 9628709760,3729200,1,1
+SG_PROBE 9681012256,3728896,1,1
+SG_PROBE 9732332768,3536096,1,1
+SG_PROBE 9784607904,5410800,1,1
+SG_PROBE 9836348720,4051968,1,1
+SG_PROBE 9887201360,3760368,1,1
+SG_PROBE 9939083344,3936592,1,1
+SG_PROBE 9991248752,2723216,1,1
+SG_PROBE 10044873984,7164560,1,1
+SG_PROBE 10098093248,5441472,1,1
+SG_PROBE 10148387712,2462816,1,1
+SG_PROBE 10199078944,3122736,1,1
+SG_PROBE 10252233040,2727200,1,1
+SG_PROBE 10304291600,3395568,1,1
+SG_PROBE 10355618560,3946144,1,1
+SG_PROBE 10407378896,3731904,1,1
+SG_PROBE 10460374320,2920784,1,1
+SG_PROBE 10513492160,2947920,1,1
+SG_PROBE 10564524112,5825808,1,1
+SG_PROBE 10615375088,3768240,1,1
+SG_PROBE 10668076224,3408368,1,1
+SG_PROBE 10720439824,2350416,1,1
+SG_PROBE 10773039120,1969248,1,1
+SG_PROBE 10823345552,1983360,1,1
+SG_PROBE 10873512320,3440992,1,1
+SG_PROBE 10926831312,3367120,1,1
+SG_PROBE 10978119840,2769088,1,1
+SG_PROBE 11028688608,2783488,1,1
+SG_PROBE 11080510352,2726560,1,1
+SG_PROBE 11131862576,2292592,1,1
+SG_PROBE 11182918320,2541280,1,1
+SG_PROBE 11234558800,2676400,1,1
+SG_PROBE 11287073904,3009920,1,1
+SG_PROBE 11340191392,2360528,1,1
+SG_PROBE 11391553072,5388640,1,1
+SG_PROBE 11444401088,2130528,1,1
+SG_PROBE 11495877136,3624256,1,1
+SG_PROBE 11545882608,2689008,1,1
+SG_PROBE 11596276288,2665072,1,1
+SG_PROBE 11647897536,2601600,1,1
+SG_PROBE 11698804096,2444736,1,1
+SG_PROBE 11748835552,2421552,1,1
+SG_PROBE 11800549232,3961440,1,1
+SG_PROBE 11852159280,2919920,1,1
+SG_PROBE 11905961632,3956768,1,1
+SG_PROBE 11958935264,2333984,1,1
+SG_PROBE 12010469552,5477056,1,1
+SG_PROBE 12064017264,3412048,1,1
+SG_PROBE 12114266736,2573600,1,1
+SG_PROBE 12167394176,4540928,1,1
+SG_PROBE 12220362064,4618496,1,1
+SG_PROBE 12273364480,3936000,1,1
+SG_PROBE 12324352800,6367424,1,1
+SG_PROBE 12378174896,6543360,1,1
+SG_PROBE 12428406240,3634560,1,1
+SG_PROBE 12480354016,2783376,1,1
+SG_PROBE 12532541888,4662848,1,1
+SG_PROBE 12586035072,5586608,1,1
+SG_PROBE 12636387792,3964608,1,1
+SG_PROBE 12687556208,3689472,1,1
+SG_PROBE 12740573904,2877792,1,1
+SG_PROBE 12792672640,2628752,1,1
+SG_PROBE 12842898864,3951984,1,1
+SG_PROBE 12894166608,4612528,1,1
+SG_PROBE 12945835744,2899008,1,1
+SG_PROBE 12998963568,3729344,1,1
+SG_PROBE 13052273920,3401408,1,1
+SG_PROBE 13104279024,2724416,1,1
+SG_PROBE 13156174064,2528736,1,1
+SG_PROBE 13206485632,5533360,1,1
+SG_PROBE 13259747712,10568528,1,1
+SG_PROBE 13310271504,4951024,1,1
+SG_PROBE 13361997392,4026560,1,1
+SG_PROBE 13412323792,6090592,1,1
+SG_PROBE 13466283952,7869328,1,1
+SG_PROBE 13517574768,4632112,1,1
+SG_PROBE 13569831104,3615520,1,1
+SG_PROBE 13622970592,3124480,1,1
+SG_PROBE 13676848240,2953648,1,1
+SG_PROBE 13727826208,4036128,1,1
+SG_PROBE 13779687152,3714640,1,1
+SG_PROBE 13832844800,5536640,1,1
+SG_PROBE 13883775616,3386432,1,1
+SG_PROBE 13933792608,4125936,1,1
+SG_PROBE 13984432800,4057488,1,1
+SG_PROBE 14035437360,4338640,1,1
+SG_PROBE 14088400432,7120448,1,1
+SG_PROBE 14139234256,3825216,1,1
+SG_PROBE 14190146656,4422032,1,1
+SG_PROBE 14242168592,2735856,1,1
+SG_PROBE 14311095568,4310672,1,0
+SG_PROBE 14364840480,5506976,1,0
+SG_PROBE 14416709648,3292480,1,0
+SG_PROBE 14469816320,3577712,1,0
+SG_PROBE 14525890688,3413376,1,0
+SG_PROBE 14578459280,3948912,1,0
+SG_PROBE 14628959344,5462112,1,0
+SG_PROBE 14681156032,3664880,1,0
+SG_PROBE 14733920096,2031280,1,0
+SG_PROBE 14785280048,4402368,1,0
+SG_PROBE 14835466848,2977776,1,0
+SG_PROBE 14887256144,2465344,1,0
+SG_PROBE 14939449904,2153472,1,0
+SG_PROBE 14990262256,3538880,1,0
+SG_PROBE 15041318080,3505056,1,0
+SG_PROBE 15091389584,3910112,1,0
+SG_PROBE 15143880864,1848560,1,0
+SG_PROBE 15194981744,2545440,1,0
+SG_PROBE 15246886080,2519200,1,0
+SG_PROBE 15299947664,2979120,1,0
+SG_PROBE 15351236192,3117744,1,0
+SG_PROBE 15402570256,3703840,1,0
+SG_PROBE 15455416608,3291536,1,0
+SG_PROBE 15507277728,2275232,1,0
+SG_PROBE 15557727840,2760464,1,0
+SG_PROBE 15609819024,1871728,1,0
+SG_PROBE 15661557488,3021120,1,0
+SG_PROBE 15713968560,1686608,1,0
+SG_PROBE 15764193088,1944544,1,0
+SG_PROBE 15815305840,1690064,1,0
+SG_PROBE 15865886128,2907024,1,0
+SG_PROBE 15917064512,2206560,1,0
+SG_PROBE 15967946400,1809008,1,0
+SG_PROBE 16021308688,2007440,1,0
+SG_PROBE 16072772336,1864048,1,0
+SG_PROBE 16123378752,2275280,1,0
+SG_PROBE 16176006672,3183856,1,0
+SG_PROBE 16227386576,2876736,1,0
+SG_PROBE 16279582352,2404800,1,0
+SG_PROBE 16330999456,3304048,1,0
+SG_PROBE 16381452992,2829872,1,0
+SG_PROBE 16433887168,1974112,1,0
+SG_PROBE 16484551024,2849328,1,0
+SG_PROBE 16534859392,4258192,1,0
+SG_PROBE 16585127312,2573328,1,0
+SG_PROBE 16638250720,3791968,1,0
+SG_PROBE 16690501152,2081184,1,0
+SG_PROBE 16740999648,3547216,1,0
+SG_PROBE 16793967536,2552528,1,0
+SG_PROBE 16844225600,2445936,1,0
+SG_PROBE 16895104816,2711680,1,0
+SG_PROBE 16946228768,1729440,1,0
+SG_PROBE 16996279088,2334864,1,0
+SG_PROBE 17047107936,2315328,1,0
+SG_PROBE 17098002272,2562528,1,0
+SG_PROBE 17149727936,2201152,1,0
+SG_PROBE 17200400928,1691376,1,0
+SG_PROBE 17253696336,2925280,1,0
+SG_PROBE 17306411232,3417280,1,0
+SG_PROBE 17358248544,2334880,1,0
+SG_PROBE 17410735104,4558544,1,0
+SG_PROBE 17461975744,2437632,1,0
+SG_PROBE 17513624672,2952560,1,0
+SG_PROBE 17565692928,1641216,1,0
+SG_PROBE 17616385088,2183984,1,0
+SG_PROBE 17668020016,5347856,1,0
+SG_PROBE 17718894256,2043040,1,0
+SG_PROBE 17768956256,4959568,1,0
+SG_PROBE 17822166528,1767056,1,0
+SG_PROBE 17874959600,3611248,1,0
+SG_PROBE 17928533136,5203344,1,0
+SG_PROBE 17982172576,4199488,1,0
+SG_PROBE 18033324336,3344240,1,0
+SG_PROBE 18084680640,2144144,1,0
+SG_PROBE 18138095744,5016928,1,0
+SG_PROBE 18190889360,2640896,1,0
+SG_PROBE 18243019552,2494288,1,0
+SG_PROBE 18295911216,3473968,1,0
+SG_PROBE 18347403488,2964976,1,0
+SG_PROBE 18400504688,4992960,1,0
+SG_PROBE 18452689360,4826080,1,0
+SG_PROBE 18504642016,2999712,1,0
+SG_PROBE 18558073408,2585600,1,0
+SG_PROBE 18611343296,3557408,1,0
+SG_PROBE 18662301664,3990000,1,0
+SG_PROBE 18714670784,3386672,1,0
+SG_PROBE 18765511328,3224496,1,0
+SG_PROBE 18819069104,2700176,1,0
+SG_PROBE 18871958800,3785024,1,0
+SG_PROBE 18925334928,2242944,1,0
+SG_PROBE 18976397424,2720352,1,0
+SG_PROBE 19028671584,2139824,1,0
+SG_PROBE 19079452912,2513936,1,0
+SG_PROBE 19131008896,2177760,1,0
+SG_PROBE 19183198320,2598256,1,0
+SG_PROBE 19234530368,3291680,1,0
+SG_PROBE 19287482272,2643200,1,0
+SG_PROBE 19339996672,3224192,1,0
+SG_PROBE 19392206016,2330848,1,0
+SG_PROBE 19444182816,2387696,1,0
+SG_BATCH_END
+valid configuration (2 services)
+Svcguard control ready
+SG_PASS demo
+ok: down: /etc/sv/svcguard: 0s
+Svcguard shutdown clean
+Stopping crond: stopped /usr/sbin/crond (pid 79)
+OK
+Stopping network: OK
+Stopping klogd: stopped /sbin/klogd (pid 59)
+OK
+Stopping syslogd: stopped /sbin/syslogd (pid 55)
+OK
+Seeding 256 bits without crediting
+Saving 256 bits of creditable seed for next boot
+The system is going down NOW!
+Sent SIGTERM to all processes
+Sent SIGKILL to all processes
+Requesting system poweroff
+reboot: Power down

@@ -1,0 +1,136 @@
+Booting Linux on physical CPU 0x0000000000 [0x410fd034]
+Linux version 6.12.117-svcguard (buildroot@buildroot) (aarch64-linux-gcc.br_real (Buildroot 2021.11-12449-g1bef613319) 14.2.0, GNU ld (GNU Binutils) 2.42) #1 SMP Tue Nov 17 18:23:20 UTC 2026
+random: crng init done
+Machine model: linux,dummy-virt
+OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+Zone ranges:
+  DMA      [mem 0x0000000040000000-0x000000004fffffff]
+  DMA32    empty
+  Normal   empty
+Movable zone start for each node
+Early memory node ranges
+  node   0: [mem 0x0000000040000000-0x000000004fffffff]
+Initmem setup node 0 [mem 0x0000000040000000-0x000000004fffffff]
+psci: probing for conduit method from DT.
+psci: PSCIv1.1 detected in firmware.
+psci: Using standard PSCI v0.2 function IDs
+psci: Trusted OS migration not required
+psci: SMC Calling Convention v1.0
+percpu: Embedded 17 pages/cpu s38296 r0 d31336 u69632
+Detected VIPT I-cache on CPU0
+alternatives: applying boot alternatives
+Kernel command line: root=/dev/vda rootfstype=squashfs ro rootwait console=ttyAMA0 panic=1 svcguard.test=check
+Dentry cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+Inode-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+Built 1 zonelists, mobility grouping on.  Total pages: 65536
+mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+software IO TLB: SWIOTLB bounce buffer size adjusted to 0MB
+software IO TLB: area num 2.
+software IO TLB: SWIOTLB bounce buffer size roundup to 0MB
+software IO TLB: mapped [mem 0x000000004fe5d000-0x000000004fedd000] (0MB)
+SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+rcu: Hierarchical RCU implementation.
+rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+Root IRQ handler: gic_handle_irq
+rcu: srcu_init: Setting srcu_struct sizes based on contention.
+clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+arch_timer: cp15 timer(s) running at 62.50MHz (virt).
+clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+Console: colour dummy device 80x25
+Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+pid_max: default: 32768 minimum: 301
+Mount-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+Mountpoint-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+rcu: Hierarchical SRCU implementation.
+rcu: 	Max phase no-delay instances is 1000.
+Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+smp: Bringing up secondary CPUs ...
+Detected VIPT I-cache on CPU1
+CPU1: Booted secondary processor 0x0000000001 [0x410fd034]
+smp: Brought up 1 node, 2 CPUs
+SMP: Total of 2 processors activated.
+CPU: All CPU(s) started at EL1
+CPU features: detected: 32-bit EL0 Support
+CPU features: detected: CRC32 instructions
+alternatives: applying system-wide alternatives
+Memory: 245900K/262144K available (4480K kernel code, 684K rwdata, 880K rodata, 1024K init, 309K bss, 14412K reserved, 0K cma-reserved)
+devtmpfs: initialized
+futex hash table entries: 512 (order: 3, 32768 bytes, linear)
+NET: Registered PF_NETLINK/PF_ROUTE protocol family
+DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations
+DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+ASID allocator initialised with 65536 entries
+Serial: AMBA PL011 UART driver
+9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 13, base_baud = 0) is a PL011 rev1
+printk: legacy console [ttyAMA0] enabled
+iommu: Default domain type: Translated
+iommu: DMA domain TLB invalidation policy: strict mode
+pps_core: LinuxPPS API ver. 1 registered
+pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+PTP clock support registered
+clocksource: Switched to clocksource arch_sys_counter
+NET: Registered PF_INET protocol family
+IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)
+tcp_listen_portaddr_hash hash table entries: 256 (order: 0, 4096 bytes, linear)
+Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+TCP established hash table entries: 2048 (order: 2, 16384 bytes, linear)
+TCP bind hash table entries: 2048 (order: 4, 65536 bytes, linear)
+TCP: Hash tables configured (established 2048 bind 2048)
+UDP hash table entries: 256 (order: 1, 8192 bytes, linear)
+UDP-Lite hash table entries: 256 (order: 1, 8192 bytes, linear)
+NET: Registered PF_UNIX/PF_LOCAL protocol family
+workingset: timestamp_bits=62 max_order=16 bucket_order=0
+squashfs: version 4.0 (2009/01/31) Phillip Lougher
+io scheduler mq-deadline registered
+io scheduler kyber registered
+virtio_blk virtio0: 1/0/0 default/read/poll queues
+virtio_blk virtio0: [vda] 6640 512-byte logical blocks (3.40 MB/3.24 MiB)
+clk: Disabling unused clocks
+VFS: Mounted root (squashfs filesystem) readonly on device 254:0.
+devtmpfs: mounted
+Freeing unused kernel memory: 1024K
+Run /sbin/init as init process
+Saving 256 bits of creditable seed for next boot
+Starting syslogd: OK
+Starting klogd: OK
+Running sysctl: OK
+Starting network: OK
+Starting crond: OK
+valid configuration (2 services)
+Svcguard control ready
+SG_BOOT check aarch64 6.12.117-svcguard 65ad9015-7a98-40f3-afa5-930442acc6a9
+/dev/root / squashfs ro,relatime,errors=continue 0 0
+tmpfs /run tmpfs rw,nosuid,nodev,relatime,mode=755 0 0
+b6ded5e0b55c34b72ced626a4ae361dd177ac9625b41f89a15868f43494b033f  /etc/svcguard/svcguard.conf
+c00664940a0977971f5c11c74af605cc7b18b6ae6b672ae6df13f9ba31f6cbd3  /usr/bin/svcguardd
+a3e3895ba97de892be5845990d41139ed7a64347cae2d1f22be33c94ed8b44cd  /opt/redis-project/kv-server
+OK STATUS instance=090e653e1840b74fd3f845e030fc49cf service=sensor revision=1 desired=UP state=RUNNING generation=1 pid=98 health=fixed evidence=progress cause=none stopping_cause=none last_generation=0 stage=none errno=0 exit=-1 signal=0 retry_count=0 failure_count=0 deadline_kind=progress deadline_ns=5211194944 progress_age_ns=40826944 reap_overdue=0 progress_sequence=2 sample_ns=4211194944 missed=0 ignored=0 window=0 interval_ms=1000 health_fault=none control_pressure=0 max_timer_lag_ns=0
+OK STATUS instance=090e653e1840b74fd3f845e030fc49cf service=kv revision=1 desired=UP state=RUNNING generation=1 pid=99 health=process evidence=process_only cause=none stopping_cause=none last_generation=0 stage=none errno=0 exit=-1 signal=0 retry_count=0 failure_count=0 deadline_kind=none deadline_ns=0 progress_age_ns=none reap_overdue=0 progress_sequence=0 sample_ns=0 missed=0 ignored=0 window=0 interval_ms=0 health_fault=none control_pressure=0 max_timer_lag_ns=0
+svcctl runtime directory: Operation not permitted
+svcctl runtime directory: Operation not permitted
+SG_ACCESS uid=410 other_uid=411 denied
+SG_PONG
+SG_READY 090e653e1840b74fd3f845e030fc49cf fixed
+OK ACCEPTED instance=090e653e1840b74fd3f845e030fc49cf revision=2
+SG_PONG
+SG_RESTART OK STATUS instance=090e653e1840b74fd3f845e030fc49cf service=sensor revision=2 desired=UP state=RUNNING generation=2 pid=191 health=fixed evidence=progress cause=operator_restart stopping_cause=none last_generation=1 stage=none errno=0 exit=-1 signal=15 retry_count=0 failure_count=0 deadline_kind=progress deadline_ns=7291930032 progress_age_ns=27695088 reap_overdue=0 progress_sequence=1 sample_ns=6291930032 missed=0 ignored=0 window=0 interval_ms=1000 health_fault=none control_pressure=0 max_timer_lag_ns=0
+SG_PASS check
+ok: down: /etc/sv/svcguard: 1s
+Svcguard shutdown clean
+Stopping crond: stopped /usr/sbin/crond (pid 80)
+OK
+Stopping network: OK
+Stopping klogd: stopped /sbin/klogd (pid 60)
+OK
+Stopping syslogd: stopped /sbin/syslogd (pid 56)
+OK
+Seeding 256 bits without crediting
+Saving 256 bits of creditable seed for next boot
+The system is going down NOW!
+Sent SIGTERM to all processes
+Sent SIGKILL to all processes
+Requesting system poweroff
+reboot: Power down

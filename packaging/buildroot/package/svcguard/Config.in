@@ -1,0 +1,8 @@
+config BR2_PACKAGE_SVCGUARD
+	bool "svcguard"
+	depends on BR2_aarch64 && BR2_INIT_BUSYBOX
+	depends on BR2_TOOLCHAIN_HEADERS_AT_LEAST_5_15
+	depends on BR2_INSTALL_LIBSTDCPP && BR2_TOOLCHAIN_HAS_THREADS
+	help
+	  Foreground supervisor, operator tools, periodic sensor and local
+	  key-value workload for the Svcguard evaluation image.

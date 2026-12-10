@@ -1,0 +1,100 @@
+#!/bin/sh
+set -eu
+exec </dev/null >/dev/console 2>&1
+trap 'echo SG_FAIL; poweroff -f' EXIT
+mode=$1
+service=/etc/init.d/S60svcguard
+runtime=/run/svcguard
+measure=/usr/libexec/svcguard/sg-measure
+ctl() { setuidgid svcguard svcctl "$@"; }
+field() { echo "$1" | tr ' ' '\n' | sed -n "s/^$2=//p"; }
+as_worker() { setuidgid svcguard "$measure" "$@"; }
+check_owner() {
+    [ "$(awk '/^Uid:/ {print $2,$3,$4,$5}' /proc/"$1"/status)" = '410 410 410 410' ]
+    [ "$(awk '/^Gid:/ {print $2,$3,$4,$5}' /proc/"$1"/status)" = '410 410 410 410' ]
+}
+echo "SG_BOOT $mode $(uname -m) $(uname -r) $(cat /proc/sys/kernel/random/boot_id)"
+[ "$(uname -m)" = aarch64 ]
+[ "$(grep -c '^processor' /proc/cpuinfo)" -eq 2 ]
+awk '$2=="/" && $3=="squashfs" && $4 ~ /^ro,/ {root=1}
+     $2=="/run" && $3=="tmpfs" {ram=1} END {exit !(root && ram)}' /proc/mounts
+grep -E ' / | /run ' /proc/mounts
+[ "$(stat -c %u:%g:%a "$runtime")" = 410:410:700 ]
+[ "$(stat -c %u:%a "$runtime/control.sock")" = 410:600 ]
+[ "$(stat -c %u:%a /etc/svcguard/svcguard.conf)" = 0:644 ]
+sha256sum /etc/svcguard/svcguard.conf /usr/bin/svcguardd /opt/redis-project/kv-server
+for i in $(seq 1 100); do
+    sensor=$(ctl status sensor)
+    kv=$(ctl status kv)
+    if [ "$(field "$sensor" evidence)" = progress ] && [ "$(field "$kv" state)" = RUNNING ]; then break; fi
+    sleep 0.1
+done
+[ "$(field "$sensor" evidence)" = progress ]
+[ "$(field "$kv" evidence)" = process_only ]
+[ "$(field "$sensor" generation)" = 1 ]
+[ "$(field "$kv" generation)" = 1 ]
+daemon=$(pidof svcguardd)
+reader=$(field "$sensor" pid)
+server=$(field "$kv" pid)
+for pid in "$daemon" "$reader" "$server"; do check_owner "$pid"; done
+echo "$sensor"
+echo "$kv"
+[ "$(setuidgid sgvisitor id -u)" = 411 ]
+if setuidgid sgvisitor svcctl status sensor; then exit 1; fi
+if setuidgid sgvisitor svcctl stop sensor; then exit 1; fi
+echo "SG_ACCESS uid=410 other_uid=411 denied"
+as_worker ping
+sleep 0.6
+next=$(ctl status sensor)
+[ "$(field "$next" progress_sequence)" -gt "$(field "$sensor" progress_sequence)" ]
+[ "$(field "$next" generation)" = 1 ]
+echo "SG_READY $(field "$sensor" instance) $(field "$sensor" health)"
+case "$mode" in
+    dirty)
+        sv kill /etc/sv/svcguard
+        for i in $(seq 1 100); do
+            if [ ! -e "/proc/$daemon" ] && [ ! -e "/proc/$reader" ] && [ ! -e "/proc/$server" ]; then break; fi
+            sleep 0.1
+        done
+        for pid in "$daemon" "$reader" "$server"; do [ ! -e "/proc/$pid" ]; done
+        if "$service" start; then exit 1; fi
+        [ "$(cat "$runtime/active")" = "$(field "$sensor" instance)" ]
+        echo SG_DIRTY_REFUSED
+        trap - EXIT
+        reboot -f
+        ;;
+    check|demo)
+        ctl restart sensor
+        for i in $(seq 1 100); do
+            now=$(ctl status sensor)
+            if [ "$(field "$now" generation)" = 2 ] && [ "$(field "$now" evidence)" = progress ]; then break; fi
+            sleep 0.1
+        done
+        [ "$(field "$now" generation)" = 2 ]
+        [ "$(field "$now" evidence)" = progress ]
+        [ "$(field "$now" pid)" != "$reader" ]
+        [ "$(field "$(ctl status kv)" pid)" = "$server" ]
+        as_worker ping
+        echo "SG_RESTART $now"
+        if [ "$mode" = demo ]; then
+            "$service" stop
+            as_worker demo
+            "$service" start
+        fi
+        ;;
+    soak|study|pilot|idle|load)
+        "$service" stop
+        if [ "$mode" = pilot ]; then
+            chmod 0750 "$runtime"
+            if "$service" start; then exit 1; fi
+            chmod 0700 "$runtime"
+            echo SG_UNSAFE_REFUSED
+        fi
+        as_worker "$mode"
+        "$service" start
+        ;;
+    *) exit 1 ;;
+esac
+echo "SG_PASS $mode"
+trap - EXIT
+poweroff

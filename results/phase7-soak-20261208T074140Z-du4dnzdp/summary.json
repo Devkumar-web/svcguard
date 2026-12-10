@@ -1,0 +1,20 @@
+{
+  "workers": 8,
+  "elapsed_s": 3600.031088848,
+  "cpu_pct": 0.9930560169249675,
+  "first_60s_cpu_pct": 1.0167009598544825,
+  "peak_rss_kib": 1500,
+  "rss_delta_kib": 0,
+  "samples": 721,
+  "fd_range": [
+    28,
+    28
+  ],
+  "event_loss": 0,
+  "new_events": 0,
+  "children": [
+    8
+  ],
+  "failures": 0,
+  "passed": true
+}

@@ -1,0 +1,9 @@
+#!/bin/sh
+# The serial test controller runs only on explicit evaluation boots.
+[ "$1" = start ] || exit 0
+for token in $(cat /proc/cmdline); do
+    case "$token" in
+        svcguard.test=*) /usr/libexec/svcguard/guest-test "${token#*=}" & exit 0 ;;
+    esac
+done
+exit 0

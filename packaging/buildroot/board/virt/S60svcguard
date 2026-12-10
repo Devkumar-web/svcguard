@@ -1,0 +1,75 @@
+#!/bin/sh
+set -eu
+service=/etc/sv/svcguard
+runtime=/run/svcguard
+manifest=/etc/svcguard/svcguard.conf
+
+start() {
+    awk '$2=="/run" && $3=="tmpfs" {found=1} END {exit !found}' /proc/mounts || {
+        echo "Svcguard requires /run on tmpfs" >&2
+        return 1
+    }
+    if [ ! -e "$runtime" ] && [ ! -L "$runtime" ]; then
+        mkdir -m 700 "$runtime"
+        chown svcguard:svcguard "$runtime"
+    fi
+    [ ! -L "$runtime" ] && [ -d "$runtime" ] && [ "$(stat -c %u:%g:%a "$runtime")" = 410:410:700 ] || {
+        echo "Svcguard refused unsafe runtime directory" >&2
+        return 1
+    }
+    setuidgid svcguard svcguardd --check-config "$manifest"
+    if setuidgid svcguard svcctl status sensor >/dev/null 2>&1; then
+        return 0
+    fi
+    if [ -e "$runtime/active" ] || [ -e "$runtime/control.sock" ]; then
+        echo "Svcguard refused dirty runtime. Reboot required." >&2
+        return 1
+    fi
+    if [ ! -d /run/svcguard-supervise ]; then
+        mkdir -m 700 /run/svcguard-supervise
+    fi
+    if ! sv status "$service" >/dev/null 2>&1; then
+        runsv "$service" &
+        for i in $(seq 1 50); do
+            if sv status "$service" >/dev/null 2>&1; then break; fi
+            sleep 0.1
+        done
+    fi
+    sv once "$service"
+    for i in $(seq 1 80); do
+        if setuidgid svcguard svcctl status sensor >/dev/null 2>&1; then
+            echo "Svcguard control ready"
+            return 0
+        fi
+        sleep 0.1
+    done
+    echo "Svcguard startup failed" >&2
+    return 1
+}
+
+stop() {
+    if [ -d /run/svcguard-supervise ]; then
+        if sv status "$service" >/dev/null 2>&1; then
+            sv -w 70 stop "$service"
+            sv exit "$service"
+            for i in $(seq 1 50); do
+                if ! sv status "$service" >/dev/null 2>&1; then break; fi
+                sleep 0.1
+            done
+            if sv status "$service" >/dev/null 2>&1; then return 1; fi
+        fi
+    fi
+    if [ -e "$runtime/active" ] || [ -e "$runtime/control.sock" ]; then
+        echo "Svcguard shutdown incomplete" >&2
+        return 1
+    fi
+    echo "Svcguard shutdown clean"
+}
+
+case "${1:-}" in
+    start) start ;;
+    stop) stop ;;
+    restart) stop; start ;;
+    status) sv status "$service" ;;
+    *) echo "usage: $0 {start|stop|restart|status}" >&2; exit 2 ;;
+esac
